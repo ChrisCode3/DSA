@@ -1,10 +1,10 @@
-package DSA.Rosetta_Stone;
+package DSA.Hashmaps.Rosetta_Stone;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 
 /**
  * The Main class implements an application that reads lines from the standard input
@@ -20,9 +20,13 @@ public class Main {
      * Iterate through each line of input.
      */
     public static void main(String[] args) throws IOException {
-        InputStreamReader reader = new InputStreamReader(System.in, StandardCharsets.UTF_8);
-        BufferedReader in = new BufferedReader(reader);
+
+         InputStreamReader reader = new InputStreamReader(System.in, StandardCharsets.UTF_8);
+         BufferedReader in = new BufferedReader(new FileReader("C:\\Users\\Chris\\Desktop\\DSA\\DSA\\src\\input.txt"));
         String line;
+
+
+      //  File newFile = new File("input.txt");
 
         boolean counter = false;
         boolean counter2 = false;
@@ -30,8 +34,35 @@ public class Main {
         ArrayList<String> myArraylist = new ArrayList<>();
         ArrayList<String> myArraylist2 = new ArrayList<>();
 
-        while ((line = in.readLine()) != null) {
-            int i = 0;
+        HashMap<String, String> rosseta = new HashMap<>();
+
+        String message = " ";
+
+     //   Scanner myReader = new Scanner(newFile) {
+      //      while (myReader.hasNextLine()) {
+           //     line = myReader.nextLine();
+                // System.out.println(data);
+
+
+        message = in.readLine();
+
+
+                   while ((line = in.readLine()) != null) {
+
+                       String[] parts = line.split("\\|",2 );
+
+                       rosseta.put(parts[0], parts[1]);
+
+                   }
+
+                for (String key : rosseta.keySet()) {
+
+                    message = message.replace(key, rosseta.get(key));
+                  //  System.out.println(message);
+                }
+
+
+          /*  int i = 0;
 
             if (!counter2) {
                 myArraylist2.add(line);
@@ -63,7 +94,6 @@ public class Main {
             counter = true;
             counter2 = true;
 
-            System.out.println(myArraylist2);
+            System.out.println(myArraylist2);*/
+            }
         }
-    }
-}

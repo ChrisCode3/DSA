@@ -16,6 +16,7 @@ package DSA.Two_Sum;
 
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class Main {
 
@@ -32,16 +33,12 @@ public class Main {
         return new int[] {};
 */
 
-
-
     public  static  void  TwosumOptimized( int arr [], int sum) {
-
 
         HashMap <Integer , Integer> myHashmap = new HashMap<>();
 
         for (int i = 0; i < arr.length; i++) {
 
-            myHashmap.put(arr[i] , i);
 
             int remainer = sum  - arr[i];
 
@@ -53,7 +50,6 @@ public class Main {
             }
             myHashmap.put(arr[i] , i);
         }
-
 
         System.out.println(" This is gonna print the Array jumbled up . As the keys in a hashmap are scarabbled  ");
 
@@ -71,8 +67,9 @@ public class Main {
 
 
 
-    public static void main(String[] args) {
 
+
+    public static void main(String[] args) {
 
 
 
@@ -84,7 +81,14 @@ public class Main {
 
    //     TwosumBruteForce( x , TargetSum);
 
-        TwosumOptimized(x , TargetSum);
+    TwosumOptimized(x, TargetSum);
+
+
+
+
+
+
+
     }
 }
 

@@ -18,13 +18,16 @@ public class Main {
         int high = arr.length -1;
 
 
+        int middle;
 
       while (low <= high ) {
 
-              int middle = low + (high - low) /2;
+           middle = low + (high - low) /2;
+
+           System.out.println("The middle is + " +  middle);
             if (target == arr[middle]) {
 
-           //     System.out.println(middle);
+
 
                 System.out.println( "he;lloooooooooo ");
 
@@ -55,7 +58,7 @@ public class Main {
     public static void main(String[] args) {
 
 
-        int arr[] = { -1,0,3,5,9,12};
+        int arr[] = { 0,1,3,5,6,8};
 
 
         int n  = arr.length -1 ;
@@ -66,7 +69,7 @@ public class Main {
 
     //    search( arr , 8 , z , n);
 
-  search( arr ,  165);
+  System.out.println(search( arr ,  6));
 
 
 
